@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Learn practical AI skills through structured lessons, real-world examples, and hands-on exercises with MOFID Digital Academy.">
+  <title>MOFID Digital Academy — Learn AI. Apply it. Build real skills.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-wrap container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="MOFID Digital Academy home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">MOFID<span>DIGITAL ACADEMY</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navPanel" aria-label="Open navigation menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-panel" id="navPanel">
+        <ul class="nav-links">
+          <li><a href="#paths" data-i18n="navPaths">Learning paths</a></li>
+          <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+          <li><a href="#about" data-i18n="navAbout">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <label class="sr-only" for="languageSelect" data-i18n="languageLabel">Choose language</label>
+          <select class="language-select" id="languageSelect" aria-label="Choose language">
+            <option value="en">EN</option>
+            <option value="fr">FR</option>
+          </select>
+          <a class="button button-small button-secondary" id="accountLink" href="#account" data-i18n="navAccount">Sign in</a>
+          <a class="button button-small button-primary nav-cta" href="#dashboard" data-i18n="navDashboard">My learning <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#home" aria-label="MOFID Digital Academy home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-name">MOFID<span>DIGITAL ACADEMY</span></span>
+        </a>
+        <p data-i18n="footerTagline">Learn AI. Apply it. Build real skills.</p>
+        <span class="prototype-tag" data-i18n="prototypeTag">Learning prototype</span>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footerExplore">Explore</h2>
+        <a href="#paths" data-i18n="navPaths">Learning paths</a>
+        <a href="#course" data-i18n="footerCourse">Free course</a>
+        <a href="#projects" data-i18n="navProjects">Projects</a>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footerAcademy">Academy</h2>
+        <a href="#dashboard" data-i18n="navDashboard">My learning</a>
+        <a href="#pricing" data-i18n="navPricing">Membership</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+      </div>
+      <div class="footer-col">
+        <h2 data-i18n="footerHelp">Help</h2>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+        <a href="#faq" data-i18n="footerFaq">FAQs</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footerLegal">© 2025 MOFID Digital Academy. Educational prototype.</span>
+      <span data-i18n="footerNote">No payment processing · Demonstration data only</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
