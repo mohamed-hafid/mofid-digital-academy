@@ -3,6 +3,7 @@ const pool = require("./db");
 const config = require("./config");
 const { asyncHandler, hasActiveMembership, requireUser } = require("./middleware");
 const { hashAccessCode, isValidAccessCode } = require("./security");
+const { redeemAccessCode } = require("./access-code-redemption");
 
 const router = express.Router();
 router.use(requireUser);
@@ -161,57 +162,16 @@ router.post("/codes/redeem", asyncHandler(async (req, res) => {
   if (!isValidAccessCode(code)) {
     return sendError(res, 400, "CODE_INVALID", "This access code is not valid.");
   }
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    await client.query("SELECT id FROM users WHERE id = $1 FOR UPDATE", [req.user.id]);
-    const membership = await client.query("SELECT active FROM memberships WHERE user_id = $1 FOR UPDATE", [req.user.id]);
-    if (membership.rows[0] && membership.rows[0].active) {
-      await client.query("ROLLBACK");
-      return sendError(res, 409, "ACCESS_ALREADY_ACTIVE", "This account already has active learning-path access.");
-    }
-    const result = await client.query(
-      "SELECT id, status FROM access_codes WHERE code_hash = $1 FOR UPDATE",
-      [hashAccessCode(code, config.accessCodePepper)]
-    );
-    const accessCode = result.rows[0];
-    if (!accessCode) {
-      await client.query("ROLLBACK");
-      return sendError(res, 400, "CODE_INVALID", "This access code is not valid.");
-    }
-    if (accessCode.status === "activated") {
-      await client.query("ROLLBACK");
-      return sendError(res, 409, "CODE_ALREADY_USED", "This access code has already been activated.");
-    }
-    if (accessCode.status === "revoked") {
-      await client.query("ROLLBACK");
-      return sendError(res, 409, "CODE_REVOKED", "This access code has been cancelled.");
-    }
-
-    await client.query(
-      `UPDATE access_codes
-          SET status = 'activated', activated_by = $1, activated_at = now()
-        WHERE id = $2 AND status = 'new'`,
-      [req.user.id, accessCode.id]
-    );
-    await client.query(
-      `INSERT INTO memberships (user_id, active, source, code_id, granted_by, granted_at, updated_at, revoked_at)
-       VALUES ($1, true, 'code', $2, NULL, now(), now(), NULL)
-       ON CONFLICT (user_id) DO UPDATE SET
-         active = true, source = 'code', code_id = EXCLUDED.code_id,
-         granted_by = NULL, granted_at = now(), updated_at = now(), revoked_at = NULL`,
-      [req.user.id, accessCode.id]
-    );
-    await activity(client, req.user.id, "access_granted");
-    await client.query("UPDATE users SET last_activity_at = now() WHERE id = $1", [req.user.id]);
-    await client.query("COMMIT");
-    res.json({ hasAccess: true, message: "Learning-path access is now active for this account." });
-  } catch (error) {
-    await client.query("ROLLBACK");
-    throw error;
-  } finally {
-    client.release();
+  const result = await redeemAccessCode(
+    pool,
+    req.user.id,
+    hashAccessCode(code, config.accessCodePepper),
+    activity
+  );
+  if (!result.ok) {
+    return sendError(res, result.error.status, result.error.code, result.error.message);
   }
+  res.json({ hasAccess: true, message: "Learning-path access is now active for this account." });
 }));
 
 module.exports = router;

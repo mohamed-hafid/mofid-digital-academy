@@ -16,7 +16,10 @@ function booleanValue(name, fallback) {
 }
 
 const isProduction = process.env.NODE_ENV === "production";
-const suppliedPublicAppUrl = required("PUBLIC_APP_URL").replace(/\/+$/, "");
+const suppliedPublicAppUrl = (process.env.PUBLIC_APP_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/+$/, "");
+if (!suppliedPublicAppUrl) {
+  throw new Error("PUBLIC_APP_URL or RENDER_EXTERNAL_URL must be configured.");
+}
 let publicUrl;
 try {
   publicUrl = new URL(suppliedPublicAppUrl);
@@ -40,7 +43,6 @@ const config = {
   port: Number(process.env.PORT || 3000),
   publicAppUrl: publicUrl.origin,
   databaseUrl: required("DATABASE_URL"),
-  databaseSsl: booleanValue("DATABASE_SSL", false),
   sessionSecret,
   accessCodePepper,
   cookieSecure: isProduction || booleanValue("COOKIE_SECURE", false),

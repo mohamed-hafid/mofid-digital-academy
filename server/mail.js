@@ -1,19 +1,18 @@
 const nodemailer = require("nodemailer");
 const config = require("./config");
+const { createTransportOptions, getSmtpConfigurationIssue } = require("./smtp-config");
 
 let transporter;
 
 function getTransporter() {
-  if (!config.smtpHost || !config.smtpUser || !config.smtpPass || !config.smtpFrom) {
-    throw new Error("SMTP is not configured. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and SMTP_FROM.");
+  const issue = getSmtpConfigurationIssue(config);
+  if (issue) {
+    const error = new Error(issue.message);
+    error.code = issue.code;
+    throw error;
   }
   if (!transporter) {
-    transporter = nodemailer.createTransport({
-      host: config.smtpHost,
-      port: config.smtpPort,
-      secure: config.smtpSecure,
-      auth: { user: config.smtpUser, pass: config.smtpPass }
-    });
+    transporter = nodemailer.createTransport(createTransportOptions(config));
   }
   return transporter;
 }
@@ -50,4 +49,6 @@ function escapeHtml(value) {
   })[character]);
 }
 
-module.exports = { sendAccountEmail };
+module.exports = {
+  sendAccountEmail
+};

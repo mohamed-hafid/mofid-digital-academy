@@ -1,4 +1,11 @@
 node_modules/
 .env
+.env.*
+!.env.example
+set-smtp-key.ps1
+*.pem
+*.key
+*.p12
+*.pfx
 npm-debug.log*
 coverage/

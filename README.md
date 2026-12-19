@@ -49,8 +49,12 @@ Administrator privileges are assigned in PostgreSQL, never from a browser form. 
 
 ## Deployment notes
 
+- On Render, create a Blueprint from `render.yaml`. It creates only the web service (not a database), runs `npm ci` and `npm start`, and disables automatic deployments. The server binds to `0.0.0.0` and uses Render's `PORT`.
+- Enter the existing `DATABASE_URL`, distinct `SESSION_SECRET` and `ACCESS_CODE_PEPPER`, and SMTP settings in Render's secret prompts; never put their values in source control. Render's `RENDER_EXTERNAL_URL` supplies the public HTTPS origin unless you use a custom domain, in which case set `PUBLIC_APP_URL` in the dashboard. Do not generate replacement secrets as part of deployment.
+- The app requires the existing Supabase PostgreSQL connection and verified TLS CA certificate at `certs/prod-ca-2021.crt`. Do not run `npm run db:init` against the existing database during deployment; it can change the schema. Back up the database before any separately approved schema work.
+- Production mode enables secure session cookies and trusts one reverse proxy. Render terminates HTTPS; use the exact HTTPS service origin for `PUBLIC_APP_URL`.
 - Terminate HTTPS at the VPS reverse proxy, set `NODE_ENV=production`, `COOKIE_SECURE=true`, and use an HTTPS `PUBLIC_APP_URL`.
-- Set `DATABASE_SSL=true` when the PostgreSQL host requires TLS with certificate verification.
+- PostgreSQL connections always use verified TLS with the bundled CA certificate; there is no `DATABASE_SSL` switch to disable certificate verification.
 - Keep PostgreSQL and SMTP credentials in the VPS's environment/secret manager. Back up PostgreSQL and test restores.
 - The server uses same-origin requests, secure HTTP-only session cookies, CSRF tokens, rate limits, email-token expiry, and server-side role/entitlement checks. Use a single trusted reverse proxy or adjust the Express `trust proxy` setting to match the actual network.
 - Access codes are cryptographically random, stored only as keyed hashes, and shown in full once at creation. Save them securely before leaving the administrator page.

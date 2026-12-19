@@ -37,7 +37,7 @@ app.use(helmet({
   },
   crossOriginEmbedderPolicy: false
 }));
-app.use(helmet.referrerPolicy({ policy: "no-referrer" }));
+app.use(helmet.referrerPolicy({ policy: "strict-origin-when-cross-origin" }));
 app.use(express.json({ limit: "16kb", strict: true }));
 app.use(session({
   name: "mofid.sid",

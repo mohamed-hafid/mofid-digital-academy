@@ -11,7 +11,7 @@
     "dev": "node --watch server/index.js",
     "db:init": "node server/scripts/init-db.js",
     "admin:promote": "node server/scripts/promote-admin.js",
-    "test": "node --test server/tests/security.test.js"
+    "test": "node --test server/tests/security.test.js server/tests/access-code-redemption.test.js server/tests/mail.test.js server/tests/db-config.test.js server/tests/config.test.js"
   },
   "dependencies": {
     "connect-pg-simple": "^10.0.0",
@@ -20,7 +20,7 @@
     "express-rate-limit": "^7.5.0",
     "express-session": "^1.18.1",
     "helmet": "^8.0.0",
-    "nodemailer": "^6.10.0",
+    "nodemailer": "^10.6.7",
     "pg": "^8.13.1"
   }
 }

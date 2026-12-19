@@ -73,6 +73,117 @@ CREATE TABLE IF NOT EXISTS memberships (
   CHECK ((active AND revoked_at IS NULL) OR (NOT active AND revoked_at IS NOT NULL))
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS memberships_code_id_unique
+  ON memberships (code_id)
+  WHERE code_id IS NOT NULL;
+
+CREATE OR REPLACE FUNCTION prevent_access_code_rebinding()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    IF OLD.status = 'activated' THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '23514',
+        MESSAGE = 'Activated access codes cannot be deleted.';
+    END IF;
+    RETURN OLD;
+  END IF;
+
+  IF OLD.status = 'activated' THEN
+    IF NEW.id IS DISTINCT FROM OLD.id
+      OR NEW.code_hash IS DISTINCT FROM OLD.code_hash
+      OR NEW.status IS DISTINCT FROM OLD.status
+      OR NEW.activated_by IS DISTINCT FROM OLD.activated_by
+      OR NEW.activated_at IS DISTINCT FROM OLD.activated_at THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '23514',
+        MESSAGE = 'Activated access code ownership is immutable.';
+    END IF;
+  ELSIF OLD.status = 'revoked' AND NEW.status IS DISTINCT FROM OLD.status THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = 'Revoked access codes cannot be reactivated.';
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_trigger
+     WHERE tgname = 'access_codes_activation_immutable'
+       AND tgrelid = 'access_codes'::regclass
+       AND NOT tgisinternal
+  ) THEN
+    CREATE TRIGGER access_codes_activation_immutable
+      BEFORE UPDATE OR DELETE ON access_codes
+      FOR EACH ROW
+      EXECUTE FUNCTION prevent_access_code_rebinding();
+  END IF;
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION enforce_membership_code_owner()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  code_status text;
+  code_user_id uuid;
+BEGIN
+  IF NEW.code_id IS NULL THEN
+    IF NEW.source = 'code' THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '23514',
+        MESSAGE = 'Code-based memberships require an activated access code.';
+    END IF;
+    RETURN NEW;
+  END IF;
+
+  IF NEW.source <> 'code' THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = 'Only code-based memberships may reference an access code.';
+  END IF;
+
+  SELECT status, activated_by
+    INTO code_status, code_user_id
+    FROM access_codes
+   WHERE id = NEW.code_id
+   FOR UPDATE;
+
+  IF NOT FOUND OR code_status <> 'activated' OR code_user_id IS DISTINCT FROM NEW.user_id THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '23514',
+      MESSAGE = 'Access code is not activated for this learner.';
+  END IF;
+
+  RETURN NEW;
+END;
+$$;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_trigger
+     WHERE tgname = 'memberships_code_owner_guard'
+       AND tgrelid = 'memberships'::regclass
+       AND NOT tgisinternal
+  ) THEN
+    CREATE TRIGGER memberships_code_owner_guard
+      BEFORE INSERT OR UPDATE OF code_id, user_id, source ON memberships
+      FOR EACH ROW
+      EXECUTE FUNCTION enforce_membership_code_owner();
+  END IF;
+END;
+$$;
+
 CREATE TABLE IF NOT EXISTS learning_activity (
   id bigserial PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

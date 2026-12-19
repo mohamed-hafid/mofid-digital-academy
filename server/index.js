@@ -4,7 +4,7 @@ const app = require("./app");
 
 async function start() {
   await pool.query("SELECT 1");
-  const server = app.listen(config.port, () => {
+  const server = app.listen(config.port, "0.0.0.0", () => {
     console.log(`MOFID Digital Academy listening on port ${config.port}.`);
   });
   const shutdown = signal => {

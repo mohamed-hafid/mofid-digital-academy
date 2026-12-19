@@ -13,6 +13,7 @@ const {
   verifyPassword
 } = require("./security");
 const { sendAccountEmail } = require("./mail");
+const { getSmtpDiagnostic } = require("./smtp-config");
 
 const router = express.Router();
 const verifyWindowMs = 24 * 60 * 60 * 1000;
@@ -104,7 +105,7 @@ router.post("/register", asyncHandler(async (req, res) => {
     try {
       await sendAccountEmail({ to: targetEmail, token, purpose: "verify_email", locale });
     } catch (error) {
-      console.error("Verification email delivery failed.", { code: error.code || "UNKNOWN" });
+      console.error("Verification email delivery failed.", getSmtpDiagnostic(error));
       return sendError(res, 503, "EMAIL_DELIVERY_FAILED", "The account was created, but the verification email could not be sent. Check SMTP configuration and request another verification email.");
     }
   }
@@ -135,7 +136,7 @@ router.post("/resend-verification", asyncHandler(async (req, res) => {
     try {
       await sendAccountEmail({ to: user.email, token, purpose: "verify_email", locale: localeValue(req.body.locale) });
     } catch (error) {
-      console.error("Verification email resend failed.", { code: error.code || "UNKNOWN" });
+      console.error("Verification email resend failed.", getSmtpDiagnostic(error));
     }
   }
   res.status(202).json({ message: "If the account needs verification, an email will be sent." });
@@ -232,7 +233,7 @@ router.post("/forgot-password", asyncHandler(async (req, res) => {
     try {
       await sendAccountEmail({ to: user.email, token, purpose: "reset_password", locale: localeValue(req.body.locale) });
     } catch (error) {
-      console.error("Password-reset email delivery failed.", { code: error.code || "UNKNOWN" });
+      console.error("Password-reset email delivery failed.", getSmtpDiagnostic(error));
     }
   }
   res.status(202).json({ message: "If a verified account exists for that address, a password-reset email will be sent." });
