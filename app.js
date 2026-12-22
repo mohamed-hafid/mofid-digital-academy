@@ -431,6 +431,227 @@ const copy = {
   }
 };
 
+copy.ar = JSON.parse(JSON.stringify(copy.en));
+Object.assign(copy.ar, {
+  skip: "انتقل إلى المحتوى", navPaths: "مسارات التعلم", navProjects: "المشاريع", navAbout: "من نحن",
+  navDashboard: "تعلمي", navPricing: "العضوية", navContact: "اتصل بنا", languageLabel: "اختر اللغة",
+  navAccount: "تسجيل الدخول", navAccountAuthenticated: "الحساب",
+  footerTagline: "تعلم الذكاء الاصطناعي. طبّقه. ابنِ مهارات حقيقية.", prototypeTag: "منصة تعليمية",
+  footerExplore: "استكشف", footerCourse: "دورة مجانية", footerAcademy: "الأكاديمية", footerHelp: "المساعدة",
+  footerFaq: "الأسئلة الشائعة", footerLegal: "© 2025 أكاديمية موفيد الرقمية. منصة تعليمية.",
+  footerNote: "لا توجد معالجة للدفع · بيانات تجريبية فقط",
+  heroEyebrow: "تعلم عملي للذكاء الاصطناعي · مبني للإنتاجية اليومية",
+  heroTitle: "أتقن الذكاء الاصطناعي من أجل <span>الإنتاجية الواقعية</span>",
+  heroLead: "تعلم مهارات الذكاء الاصطناعي العملية عبر دروس منظمة وأمثلة واقعية وتمارين تطبيقية.",
+  explorePaths: "استكشف مسارات التعلم", startFree: "ابدأ التعلم مجانًا",
+  heroNote: "خطوة أولى واضحة بمستوى عملي يمكنك استخدامه فورًا.",
+  dashboardLabel: "مساحة التعلم الخاصة بك", previewTitle: "أساسيات الذكاء الاصطناعي",
+  previewSubtitle: "ابدأ بالأساسيات وتدرّب أثناء التعلم.", previewProgress: "تقدمك",
+  previewLessons: ["ما هو الذكاء الاصطناعي؟", "شرح الذكاء الاصطناعي التوليدي", "صياغة التعليمات بوضوح"],
+  previewContinue: "متابعة التعلم", freeLabel: "ابدأ مجانًا", previewPercent: "25%",
+  metrics: ["5 مسارات عملية", "8 دروس موجهة", "تعلم بالوتيرة المناسبة لك"],
+  pathKicker: "اختر اتجاهك", pathsTitle: "مسارات تعلم لمهام عملية",
+  pathsIntro: "ابنِ عادات مفيدة في الذكاء الاصطناعي مهارة بعد مهارة، من خلال دروس مبسطة وتمارين واقعية.",
+  allPaths: "عرض جميع مسارات التعلم", pathCourses: "موضوعات موجهة", pathLevel: "مناسب للمبتدئين",
+  courseKicker: "ابدأ بالأساسيات", courseTitle: "دورتك العملية الأولى في الذكاء الاصطناعي",
+  courseDescription: "مقدمة منظمة في الذكاء الاصطناعي وأدواته التوليدية والاستخدام المسؤول يوميًا.",
+  free: "مجاني", beginner: "مبتدئ", lessons: "8 دروس", courseLength: "حوالي 75 دقيقة",
+  openCourse: "استكشف الدورة المجانية", included: "مضمن في أساسيات الذكاء الاصطناعي",
+  whyKicker: "تعلم حقيقي", whyTitle: "الوضوح قبل التعقيد",
+  whyIntro: "ابنِ الثقة عبر تعلم منظم، وليس مجموعة فيديوهات منفصلة.",
+  benefits: [
+    ["01", "تعلم بترتيب واضح", "انتقل من المفاهيم الأساسية إلى سير عمل عملي قابل للتكرار."],
+    ["02", "تدرّب أثناء التعلم", "تمارين قصيرة تساعدك على تحويل الأفكار إلى مهارات قابلة للتطبيق."],
+    ["03", "تابع تقدّمك", "شاهد مسارك والدروس المكتملة والخطوة التالية في مكان واحد."],
+    ["04", "استخدم الذكاء الاصطناعي بوعي", "افهم الحدود وتحقق من النتائج وتحكّم في عملك."]
+  ],
+  freeKicker: "خطوة أولى مجانية", freeTitle: "جرّب الدرسين الأولين",
+  freeIntro: "استكشف أساسيات الذكاء الاصطناعي مجانًا. الدرسان الأولان مفتوحان، والدرس المتبقي مظلّل بوضوح حتى يفعّل صاحب الأكاديمية وصوله.",
+  practicalKicker: "تعلم بالصناعة", practicalTitle: "مشاريع صغيرة ونتائج مفيدة",
+  practicalIntro: "تدرّب بمهمات واقعية تربط مفاهيم الذكاء الاصطناعي بالعمل اليومي.",
+  projectsLink: "استكشف المشاريع العملية",
+  testimonial: "«فهمت أخيرًا أين يناسب الذكاء الاصطناعي عملي، وأين أحتاج إلى الحكم البشري.»",
+  testimonialLabel: "اقتباس توضيحي لشخصية تعليمية افتراضية",
+  faqKicker: "من الجيد معرفته", faqTitle: "إجابات للأسئلة",
+  faqs: [
+    ["هل هذه مدرسة معتمدة؟", "أكاديمية موفيد الرقمية منصة تعليمية، ولا تدعي الاعتماد أو الشهادات الرسمية أو الشراكات أو وجود محاضرين معتمدين."],
+    ["هل أحتاج خبرة مسبقة؟", "لا. المسارات الأولية مصممة للمبتدئين وتشرح المفاهيم بلغة بسيطة."],
+    ["هل تستضيف موفيد الفيديوهات؟", "لا. قد يتضمن الموقع فيديوهات عامة من YouTube مع نسبتها لمبدعيها، ولا يعني ذلك مصادقة المبدعين للموقع."],
+    ["هل يمكن شراء عضوية؟", "لا. الأسعار توضيحية ولا توجد معالجة للدفع في الوقت الحالي."],
+    ["هل يمكن التعلم بالعربية؟", "نعم. استخدم قائمة اللغة للتبديل إلى العربية، بما في ذلك اتجاه العرض RTL."]
+  ],
+  pathsEyebrow: "مهارات عملية منظمة", pathsHeading: "استكشف معهد الذكاء الاصطناعي والإنتاجية",
+  pathsLead: "خمسة مسارات مناسبة للمبتدئين تحول موضوعًا واسعًا إلى مهارات قابلة للتعلم وممارسة واقعية.",
+  pathObjective: "ما الذي ستتعلمه", pathStart: "عرض المسار", pathInclude: "ملخص المسار",
+  coursePageTitle: "أساسيات الذكاء الاصطناعي: دورتك العملية الأولى",
+  coursePageIntro: "افهم أساسيات الذكاء الاصطناعي واستخدم موردًا تعليميًا عامًا واتخذ خيارات مسؤولة أثناء التدريب.",
+  courseObjectives: "أهداف التعلم",
+  objectives: ["شرح الذكاء الاصطناعي والذكاء الاصطناعي التوليدي بلغة بسيطة.", "التعرف إلى نقاط القوة والحدود الشائعة لأدوات الذكاء الاصطناعي.", "اختيار الأداة المناسبة لمهمة بسيطة.", "مراجعة المعلومات المولدة قبل الاعتماد عليها."],
+  lessonNavigation: "دروس الدورة", progressLabel: "تقدم الدورة", lessonLabel: "الدرس",
+  freeAccess: "درس مجاني", premiumPreview: "معاينة مسار مدفوع", lockedTitle: "هذا الدرس ضمن المسار المدفوع.",
+  lockedDescription: "سجّل الدخول وأدخل رمز الوصول المقدم من إدارة الأكاديمية لفتح مواد الدرس.",
+  viewMembership: "عرض خيارات العضوية", prototypeOnly: "لا يتم جمع بيانات دفع.",
+  videoLanguageLabel: "لغة الفيديو", videoEnglish: "English", videoArabic: "العربية",
+  videoUnavailable: "لم يتم تحديد فيديو مناسب باللغة العربية لهذه الدرس بعد.",
+  videoBy: "الفيديو من إعداد", youtubeSource: "المصدر على YouTube",
+  videoSafety: "فيديو طرف ثالث مضمن من YouTube ولا يعني هذا مصادقة المبدع للأكاديمية.",
+  notesTitle: "ملاحظات الدرس", notesIntro: "ضع هذه الأفكار في ذهنك أثناء دراسة الدرس.",
+  exerciseTitle: "جرّب بنفسك", exercisePrompt: "اختر مهمة يومية، وحدد ما تريد تحقيقه والسياق الذي تحتاجه الأداة، وكيف ستتحقق من النتيجة.",
+  markComplete: "إتمام الدرس", completed: "تم إتمام الدرس", completionTitle: "إكمال الدورة",
+  completionText: "تتكون الدورة الموجهة من ثمانية دروس. سجّل الدخول لحفظ التقدم بين الأجهزة؛ الدروس المدفوعة تتطلب صلاحية نشطة.",
+  lockedNote: "ضمن المسار المدفوع", lessonDescriptions: [
+    "مقدمة للمبتدئين لما تعنيه الذكاء الاصطناعي.",
+    "اكتشف كيف ينتج الذكاء الاصطناعي التوليدي نصوصًا وصورًا ومخرجات أخرى.",
+    "تعلم كيف تمنح أداة الذكاء الاصطناعي سياقًا واضحًا ومهمة مفيدة.",
+    "لاحظ الغموض والسياق الناقص والحدود الشائعة.",
+    "تدرب على فحص الادعاءات وإيجاد مصادر موثوقة.",
+    "استخدم الذكاء الاصطناعي بمسؤولية واحم الخصوصية والبيانات الشخصية.",
+    "اختر الأدوات حسب المهمة واحتياجاتك وحدودها.",
+    "ادمج مفاهيم الدورة في سير عمل عملي لعملك اليومي."
+  ],
+  dashEyebrow: "مساحة التعلم الخاصة بك", dashTitle: "مرحبًا بعودتك.",
+  dashIntro: "الممارسة القليلة باستمرار تصنع فرقًا. تابع من حيث توقفت أو استكشف مسارًا جديدًا.",
+  statCompleted: "دروس مكتملة", statPaths: "مسارات قيد التقدم", statSaved: "محفوظة لوقت لاحق",
+  yourPaths: "مساراتك", nextLesson: "الدرس التالي المقترح", continue: "متابعة التعلم",
+  activityTitle: "النشاط الأخير", savedTitle: "الدورات المحفوظة",
+  savedRemove: "إزالة", noSaved: "احفظ دورة من صفحة المسارات لتظهر هنا.",
+  projectsHeading: "مشاريع عملية", projectsLead: "استخدم الذكاء الاصطناعي كأداة لا كاختصار.",
+  objective: "الهدف", instructions: "الخطوات", skills: "المهارات", checklist: "قائمة الإكمال",
+  pricingEyebrow: "شفافية في التصميم", pricingHeading: "نموذج تعلم مناسب لكل بداية",
+  pricingIntro: "خطط توضيحية لمستويات الوصول الممكنة. جميع الأسعار أمثلة وليست عروضًا حقيقية.",
+  illustrative: "سعر توضيحي · ليس عرضًا", perMonth: "/ شهر (مثال)",
+  choosePlan: "استكشف هذه الخطة التجريبية",
+  priceDisclaimer: "إشعار: لا توجد اشتراكات هنا ولا معالجة لدفع.",
+  aboutEyebrow: "منصة تعلم عملية", aboutHeading: "اجعل التعلم أسهل للتنقل",
+  aboutParagraphs: [
+    "أكاديمية موفيد الرقمية منصة تعليمية رقمية لتنظيم التعليم العملي وجعله متاحًا عبر مسارات ودروس وتمارين ومصادر منتقاة.",
+    "تركز المعاهد الأولية على الذكاء الاصطناعي والإنتاجية للمبتدئين والطلاب والمهنيين.",
+    "صُممت المنصة للتوسع مستقبلاً من دون تغيير تجربة التعلم الأساسية."
+  ],
+  futureInstitutes: "معاهد مستقبلية محتملة", aboutPrinciples: ["مسارات واضحة", "تعلم قائم على التدريب", "استخدام مسؤول للتقنية", "تعلم متاح ومناسب للجميع"],
+  contactEyebrow: "يسعدنا سماع رأيك", contactHeading: "اتصل بالأكاديمية",
+  contactIntro: "شارك سؤالًا أو ملاحظة حول المنصة التعليمية.", contactEmailTitle: "البريد الإلكتروني",
+  contactEmailText: "عنوان توضيحي للواجهة فقط.", formName: "اسمك (اختياري)",
+  formEmail: "البريد الإلكتروني", formSubject: "الموضوع", formMessage: "الرسالة",
+  formSubmit: "معاينة الرسالة", formPrivacy: "نموذج تجريبي؛ لا يُرسل أو يُحفظ أو يُشارك أي رسالة.",
+  formSuccess: "تمت معاينة الرد التجريبي. لم تُرسل أو تُحفظ أي بيانات.",
+  routeNotFound: "تعذر العثور على هذه الصفحة.", backHome: "العودة إلى الرئيسية",
+  faqAnchor: "الأسئلة الشائعة", enrollment: "مسجل", continueCourse: "متابعة الدورة",
+  saveCourse: "حفظ الدورة", savedCourse: "محفوظة", removeSaved: "أزيلت الدورة من قائمتك.",
+  courseSaved: "تم حفظ الدورة لوقت لاحق.", lessonCompleteToast: "تم تحديث تقدمك بنجاح.",
+  alreadyComplete: "تم إتمام هذا الدرس بالفعل.", lockedToast: "أدخل رمز وصول لفتح هذا الدرس.",
+  demoMembership: "العضوية صفحة توضيحية ولا تتم معالجة أي دفع.", nextAfter: "التالي",
+  dashboardProgress: "التقدم", pathTopics: "موضوعات", courseProgressText: "دروس مكتملة",
+  courseName: "أساسيات الذكاء الاصطناعي: دورتك العملية الأولى",
+  pathFeature: "الذكاء الاصطناعي والإنتاجية · أساسيات",
+  tabNotes: "الملاحظات", tabExercise: "تمرين", tabObjectives: "الأهداف",
+  notesForFree: "تلخص هذه الملاحظات الدرس ولا تستبدل التحقق من مصادر موثوقة.",
+  freeBadge: "درسان مجانيان",
+  videoLanguageLabel: "لغة الفيديو", videoEnglish: "English", videoArabic: "العربية",
+  routeNotFound: "تعذر العثور على هذه الصفحة.", backHome: "العودة إلى الرئيسية",
+  admin: {
+    title: "إدارة الأكاديمية", intro: "إدارة رموز الوصول أحادية الاستخدام وصلاحيات المتعلمين.",
+    createCodes: "إنشاء رموز وصول", codeCount: "عدد الرموز", generate: "توليد الرموز",
+    generatedTitle: "انسخ هذه الرموز الآن", generatedHelp: "لا يخزن الخادم الرموز الكاملة؛ لن تظهر هذه القائمة مجددًا.",
+    copyCodes: "نسخ الرموز", codeList: "حالة رموز الوصول", codePrefix: "الرمز", status: "الحالة",
+    created: "أُنشئ", activated: "مفعّل", activatedBy: "المتعلم المرتبط", new: "جديد",
+    used: "مفعّل", revoked: "ملغى", active: "نشط", noAccess: "لا توجد صلاحية نشطة",
+    revoke: "إلغاء رمز غير مستخدم", searchTitle: "البحث عن متعلمين",
+    searchPlaceholder: "البحث بالبريد الإلكتروني", search: "بحث",
+    noLearners: "لا يوجد متعلمون.", learnerProgress: "الدروس المكتملة", lastActivity: "آخر نشاط",
+    access: "صلاحية المسار", grant: "منح الصلاحية", stop: "إيقاف الصلاحية",
+    selectedLearner: "تفاصيل المتعلم", selectLearner: "اختر متعلمًا لعرض تقدمه ونشاطه.",
+    verified: "متحقق منه", unverified: "غير متحقق", emptyCodes: "لم يُنشأ أي رمز وصول.",
+    copySuccess: "تم نسخ الرموز.", accessUpdated: "تم تحديث صلاحية المتعلم.",
+    codeRevoked: "تم إلغاء الرمز غير المستخدم.", codeCreatedNotice: "تم إنشاء رموز الوصول. انسخها واحفظها الآن.",
+    copyFailure: "تعذر الوصول للحافظة. حدد الرموز وانسخها يدويًا."
+  },
+  account: {
+    ...copy.en.account,
+    title: "حساب المتعلم", intro: "سجّل الدخول لمزامنة تقدمك وإدارة صلاحية الوصول.",
+    signIn: "تسجيل الدخول", createAccount: "إنشاء حساب", forgotPassword: "نسيت كلمة المرور؟",
+    sendReset: "إرسال رابط الاستعادة", resendVerification: "إعادة إرسال بريد التحقق",
+    backToSignIn: "العودة إلى تسجيل الدخول", signOut: "تسجيل الخروج",
+    email: "البريد الإلكتروني", password: "كلمة المرور", confirmPassword: "تأكيد كلمة المرور",
+    passwordHint: "استخدم من 12 إلى 128 حرفًا.",
+    submitSignIn: "تسجيل الدخول", submitRegister: "إنشاء حساب", submitReset: "تعيين كلمة مرور جديدة",
+    checkEmail: "إذا كان عنوان البريد مؤهلًا للتسجيل، فسيصلك رابط تحقق. راجع صندوق الوارد.",
+    emailVerified: "تم التحقق من بريدك. سجّل الدخول للمتابعة.",
+    resetSent: "إذا وجد حساب متحقق، فسيصلك رابط إعادة تعيين كلمة المرور.",
+    resetDone: "تم تحديث كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.",
+    verifyLinkInvalid: "رابط التحقق غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.",
+    resetLinkInvalid: "رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.",
+    resetWelcome: "اختر كلمة مرور جديدة. يمكن استخدام رابط الاستعادة مرة واحدة فقط.",
+    serviceUnavailable: "خدمات الحساب غير متاحة. افتح الموقع عبر خادم الأكاديمية المهيأ.",
+    loading: "جارٍ تحميل معلومات الحساب…", signInRequired: "سجّل الدخول لعرض لوحة التعلم.",
+    emailVerifiedLabel: "تم التحقق من البريد", activeAccess: "صلاحية مسار التعلم نشطة لهذا الحساب.",
+    noAccess: "أدخل رمز وصول مقدمًا من إدارة الأكاديمية لفتح الدروس المدفوعة.",
+    completionSaved: "يتم حفظ التقدم في حساب المتعلم.", guestProgress: "يُحفظ تقدم الضيف في هذا المتصفح فقط.",
+    redeemTitle: "تفعيل رمز مسار التعلم", redeemHelp: "الرموز مرتبطة بحسابك وليست بالجهاز.",
+    accessCode: "رمز الوصول", redeem: "تفعيل الرمز", codeActivated: "تم تفعيل الوصول لهذا الحساب.",
+    alreadyHasAccess: "لحسابك صلاحية وصول نشطة بالفعل.",
+    codeInvalid: "رمز الوصول غير صالح.", codeUsed: "تم تفعيل رمز الوصول بالفعل.",
+    codeRevoked: "تم إلغاء رمز الوصول.", lockedAction: "سجّل الدخول أو أدخل رمز وصول",
+    accessBadge: "صلاحية مدفوعة نشطة", activityStarted: "بدأ درسًا", activityCompleted: "أتم درسًا",
+    activitySaved: "حفظ مسارًا", activityRemoved: "أزال مسارًا", activityGranted: "مُنحت صلاحية الوصول",
+    activityRevoked: "أوقف الوصول", lesson: "الدرس", path: "المسار",
+    noActivity: "لا يوجد نشاط تعليمي حديث.", lastLesson: "آخر درس وصل إليه", inProgress: "قيد التقدم",
+    errors: {
+      EMAIL_INVALID: "أدخل عنوان بريد إلكتروني صالحًا.",
+      PASSWORD_INVALID: "استخدم كلمة مرور من 12 إلى 128 حرفًا.",
+      INVALID_CREDENTIALS: "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      EMAIL_UNVERIFIED: "تحقق من بريدك قبل تسجيل الدخول.",
+      CREDENTIALS_INVALID: "أدخل بريدًا إلكترونيًا وكلمة مرور صالحين.",
+      TOKEN_INVALID: "الرابط غير صالح أو انتهت صلاحيته.",
+      CODE_INVALID: "رمز الوصول غير صالح.",
+      CODE_ALREADY_USED: "تم تفعيل رمز الوصول بالفعل.",
+      CODE_REVOKED: "تم إلغاء رمز الوصول.",
+      ACCESS_ALREADY_ACTIVE: "لحسابك صلاحية وصول نشطة بالفعل.",
+      LESSON_LOCKED: "يتطلب هذا الدرس رمز وصول نشطًا.",
+      CODE_COUNT_INVALID: "أنشئ من رمز واحد إلى 25 رمزًا في المرة الواحدة.",
+      CODE_NOT_FOUND: "رمز الوصول غير موجود.",
+      CODE_NOT_REVOCABLE: "لا يمكن إلغاء إلا رمز جديد وغير مستخدم.",
+      LEARNER_INVALID: "اختر متعلمًا صالحًا.", LEARNER_NOT_FOUND: "المتعلم غير موجود.",
+      ACCESS_STATE_INVALID: "اختر حالة تفعيل الصلاحية.",
+      ADMIN_REQUIRED: "صلاحية المسؤول مطلوبة.", AUTH_REQUIRED: "سجّل الدخول للمتابعة.",
+      RATE_LIMITED: "محاولات كثيرة. حاول مرة أخرى لاحقًا.",
+      EMAIL_DELIVERY_FAILED: "تعذر إرسال البريد. تحقق من إعدادات SMTP وحاول مجددًا.",
+      CSRF_INVALID: "حدّث الصفحة وحاول مرة أخرى.",
+      INTERNAL_ERROR: "تعذر إكمال الطلب.",
+      MEMBERSHIP_NOT_FOUND: "لا توجد صلاحية نشطة لهذا المتعلم لإيقافها."
+    }
+  },
+  projectCards: [
+    { title: "إنشاء مستند مهني", objective: "حوّل مسودة موجزة إلى مستند واضح ومنسق بصفحة واحدة باستخدام الذكاء الاصطناعي.", instructions: ["حدد الجمهور والهدف.", "اطلب مخططًا أوليًا مع سياق غير حساس.", "راجع كل ادعاء وعدل الأسلوب ونسق النسخة النهائية."], skills: ["صياغة التعليمات", "المراجعة", "التحقق"], checks: ["الجمهور والهدف واضحان.", "راجعت الحقائق وعدلت النص.", "النسخة النهائية تعبر عن أسلوبي."] },
+    { title: "بناء تقويم للمحتوى", objective: "نظم شهرًا من أفكار المحتوى المفيدة لجمهور وهدف محددين.", instructions: ["اختر موضوعًا وجمهورًا وتواتر النشر.", "ولد الأفكار ورتبها.", "راجع الدقة والتنوع والجدول الواقعي."], skills: ["توليد الأفكار", "التخطيط", "التقييم"], checks: ["الجمهور والهدف محددان.", "الأفكار منظمة في تقويم مفيد.", "الخطة واقعية ومراجعة."] },
+    { title: "تنظيم سير بحثي", objective: "أنشئ عملية قابلة للتكرار لجمع المعلومات وتلخيصها والتحقق منها.", instructions: ["اكتب سؤال بحث محددًا.", "استخدم الذكاء الاصطناعي لتنظيم الملاحظات من مصادر متاحة.", "ارجع الادعاءات إلى مصادرها الأصلية وسجل أوجه عدم اليقين."], skills: ["البحث", "التلخيص", "فحص المصادر"], checks: ["سؤال البحث محدد.", "الادعاءات مرتبطة بمصادرها.", "أوجه عدم اليقين مسجلة."] },
+    { title: "تصميم سير إنتاجية", objective: "ارسم مهمة متكررة وحدد مكان استفادة الذكاء الاصطناعي مع حفظ مراجعة بشرية.", instructions: ["قسم المهمة الأسبوعية إلى خطوات.", "اختر خطوة منخفضة المخاطر للمساعدة.", "أضف نقطة مراجعة بشرية واحم البيانات الحساسة."], skills: ["رسم السير", "الاستخدام المسؤول", "التخطيط"], checks: ["خطوات السير واضحة.", "توجد مراجعة بشرية.", "البيانات الحساسة لا تدخل في التعليمات."] }
+  ],
+  pricingPlans: [
+    { name: "تعلم مجاني", price: "$0", description: "استكشف دروسًا تمهيدية وابنِ ثقتك بالذكاء الاصطناعي.", features: ["الوصول إلى دروس مختارة", "موارد تمهيدية", "مشاريع وتمارين نموذجية"] },
+    { name: "مسار تعلم فردي", price: "$9", description: "طريقة افتراضية للوصول إلى مسار واحد كامل ومركز.", features: ["مسار كامل", "تمرين موجه وملاحظات", "تتبع التقدم"] },
+    { name: "الوصول الكامل للأكاديمية", price: "$19", description: "خيار افتراضي للوصول إلى جميع المعاهد الأولية.", features: ["جميع مسارات الذكاء الاصطناعي والإنتاجية", "جميع الدروس وأدلة المشاريع", "الدورات المحفوظة ولوحة التعلم"] }
+  ],
+  pathName: ["أساسيات الذكاء الاصطناعي", "الذكاء الاصطناعي للإنتاجية المكتبية", "الذكاء الاصطناعي لصناعة المحتوى", "الذكاء الاصطناعي للمشروعات الصغيرة", "البحث والبيانات بالذكاء الاصطناعي"],
+  pathDescriptions: [
+    "افهم الذكاء الاصطناعي والأنظمة التوليدية وحدودها والأدوات المستخدمة.",
+    "استخدم الذكاء الاصطناعي في الكتابة والبحث والمستندات والتخطيط.",
+    "حوّل الأفكار إلى خطط محتوى وسير عمل إبداعي منظم.",
+    "اكتشف استخدامات عملية ومسؤولة للذكاء الاصطناعي في المشروعات الصغيرة.",
+    "طوّر عادات بحث دقيقة وراجع المعلومات والبيانات والادعاءات."
+  ],
+  pathTopicsList: [
+    ["ما هو الذكاء الاصطناعي؟", "فهم الذكاء الاصطناعي التوليدي", "الحدود والاستخدام المسؤول", "استكشاف أدوات الذكاء الاصطناعي"],
+    ["الكتابة وتنظيم المعلومات", "مساعدة البحث", "تحضير المستندات", "التخطيط بمساعدة الذكاء الاصطناعي", "طرق الإنتاجية"],
+    ["توليد أفكار المحتوى", "تخطيط النشر", "المساعدة في الصياغة", "تنظيم سير الإبداع"],
+    ["أمثلة لخدمة العملاء", "تخطيط النشر", "تنظيم سير العمل", "المهام الإدارية المساعدة"],
+    ["تقنيات البحث", "تلخيص المعلومات", "تفسير البيانات", "التحقق من نواتج الذكاء الاصطناعي"]
+  ],
+  pathCounts: ["4 موضوعات", "5 موضوعات", "4 موضوعات", "4 موضوعات", "4 موضوعات"],
+  activityItems: ["بدأ أساسيات الذكاء الاصطناعي", "استكشف مسارات التعلم", "حفظ الذكاء الاصطناعي للإنتاجية المكتبية"],
+  activityWhen: ["اليوم", "أمس", "منذ 3 أيام"]
+});
+
 const paths = [
   { icon: 0, topics: 0, courseCount: 0 },
   { icon: 1, topics: 1, courseCount: 1 },
@@ -439,15 +660,18 @@ const paths = [
   { icon: 4, topics: 4, courseCount: 4 }
 ];
 const lessons = [
-  { title: { en: "What is AI?", fr: "Qu'est-ce que l'IA ?" }, description: 0, free: true },
-  { title: { en: "Understanding Generative AI", fr: "Comprendre l'IA générative" }, description: 1, free: true },
-  { title: { en: "Prompting with purpose", fr: "Rédiger de bonnes consignes" }, description: 2 },
-  { title: { en: "Limitations and responsible use", fr: "Limites et usage responsable" }, description: 3 },
-  { title: { en: "Checking AI-generated information", fr: "Vérifier les résultats générés" }, description: 4 },
-  { title: { en: "Privacy and safe practice", fr: "Confidentialité et bonnes pratiques" }, description: 5 },
-  { title: { en: "Choosing AI tools", fr: "Choisir ses outils d'IA" }, description: 6 },
-  { title: { en: "Build a thoughtful workflow", fr: "Créer un processus de travail réfléchi" }, description: 7 }
+  { title: { en: "What is AI?", fr: "Qu'est-ce que l'IA ?", ar: "ما هو الذكاء الاصطناعي؟" }, description: 0, free: true },
+  { title: { en: "Understanding Generative AI", fr: "Comprendre l'IA générative", ar: "فهم الذكاء الاصطناعي التوليدي" }, description: 1, free: true },
+  { title: { en: "Prompting with purpose", fr: "Rédiger de bonnes consignes", ar: "صياغة أوامر ذات غرض واضح" }, description: 2 },
+  { title: { en: "Limitations and responsible use", fr: "Limites et usage responsable", ar: "القيود والاستخدام المسؤول" }, description: 3 },
+  { title: { en: "Checking AI-generated information", fr: "Vérifier les résultats générés", ar: "التحقق من المعلومات المولدة بالذكاء الاصطناعي" }, description: 4 },
+  { title: { en: "Privacy and safe practice", fr: "Confidentialité et bonnes pratiques", ar: "الخصوصية والممارسة الآمنة" }, description: 5 },
+  { title: { en: "Choosing AI tools", fr: "Choisir ses outils d'IA", ar: "اختيار أدوات الذكاء الاصطناعي" }, description: 6 },
+  { title: { en: "Build a thoughtful workflow", fr: "Créer un processus de travail réfléchi", ar: "بناء سير عمل مدروس" }, description: 7 }
 ];
+function lessonTitle(lesson) {
+  return lesson.title[locale] || lesson.title.en;
+}
 const lessonVideos = [
   {
     en: { id: "a0_lo_GDcFw", title: "What Is Artificial Intelligence? Crash Course AI #1", creator: "CrashCourse" },
@@ -484,7 +708,8 @@ const lessonVideos = [
 ];
 const futureInstitutes = {
   en: ["Web Development", "Digital Marketing", "Data Analysis", "Design", "Languages", "Digital Office Skills"],
-  fr: ["Développement web", "Marketing digital", "Analyse de données", "Design", "Langues", "Bureautique"]
+  fr: ["Développement web", "Marketing digital", "Analyse de données", "Design", "Langues", "Bureautique"],
+  ar: ["تطوير الويب", "التسويق الرقمي", "تحليل البيانات", "التصميم", "اللغات", "مهارات المكتب الرقمي"]
 };
 const icons = ["✦", "▤", "⌕", "↗", "✓"];
 const main = document.querySelector("#main");
@@ -534,12 +759,16 @@ function saveSet(key, value) {
     localStorage.setItem(key, JSON.stringify([...value]));
   } catch (error) {
     console.error(`Unable to save ${key} to local storage.`, error);
-    showToast(locale === "fr" ? "La progression ne peut pas être enregistrée dans ce navigateur." : "Progress could not be saved in this browser.");
+    showToast(localizedText("تعذر حفظ التقدم في هذا المتصفح.", "La progression ne peut pas être enregistrée dans ce navigateur.", "Progress could not be saved in this browser."));
   }
 }
 
 function t(key) {
-  return copy[locale][key];
+  return copy[locale]?.[key] ?? copy.en[key];
+}
+
+function localizedText(arabic, french, english) {
+  return locale === "ar" ? arabic : locale === "fr" ? french : english;
 }
 
 async function apiRequest(path, options = {}) {
@@ -633,8 +862,9 @@ async function processAccountLink() {
   const verificationToken = params.get("verify");
   const resetToken = params.get("reset");
   if (!verificationToken && !resetToken) return;
-  if (params.get("lang") === "fr") {
-    locale = "fr";
+  const linkLocale = params.get("lang");
+  if (linkLocale === "fr" || linkLocale === "ar") {
+    locale = linkLocale;
     applyLanguage();
   }
   if (verificationToken) {
@@ -726,7 +956,7 @@ function renderHome() {
         <div class="hero-note"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(c.heroNote)}</div>
         <div class="metric-strip">${c.metrics.map((metric, i) => `<div class="metric"><strong>${["05", "08", "∞"][i]}</strong><span>${escapeHtml(metric)}</span></div>`).join("")}</div>
       </div>
-      <div class="hero-visual" aria-label="${locale === "fr" ? "Aperçu du tableau de bord pédagogique" : "Learning dashboard preview"}">
+      <div class="hero-visual" aria-label="${escapeHtml(localizedText("معاينة لوحة التعلم", "Aperçu du tableau de bord pédagogique", "Learning dashboard preview"))}">
         <div class="visual-glow"></div><div class="learning-preview">
           <div class="preview-top"><span class="preview-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>${escapeHtml(c.dashboardLabel)}</span><span>•••</span></div>
           <div class="preview-main"><span class="preview-label">${escapeHtml(c.freeLabel)}</span><h2>${escapeHtml(c.previewTitle)}</h2><p>${escapeHtml(c.previewSubtitle)}</p>
@@ -760,7 +990,7 @@ function renderHome() {
     <div class="project-grid">${c.projectCards.slice(0, 2).map((project, index) => `<article class="project-card"><span class="path-icon" aria-hidden="true">${icons[index]}</span><h2>${escapeHtml(project.title)}</h2><p>${escapeHtml(project.objective)}</p><a class="card-link" href="#projects">${escapeHtml(c.projectsLink)} <span aria-hidden="true">↗</span></a></article>`).join("")}</div>
   </div></section>
   <section class="section section-soft"><div class="container">
-    <div class="section-heading"><div><span class="kicker">${escapeHtml(locale === "fr" ? "APPRENDRE AVEC CONFIANCE" : "LEARN WITH CONFIDENCE")}</span><h2>${escapeHtml(c.demoTestimonial)}</h2></div></div>
+    <div class="section-heading"><div><span class="kicker">${escapeHtml(localizedText("تعلم بثقة", "APPRENDRE AVEC CONFIANCE", "LEARN WITH CONFIDENCE"))}</span><h2>${escapeHtml(c.demoTestimonial)}</h2></div></div>
     <blockquote class="quote-card">${escapeHtml(c.testimonial)}<small>${escapeHtml(c.testimonialLabel)}</small></blockquote>
   </div></section>
   <section class="section" id="faq"><div class="container">
@@ -777,7 +1007,7 @@ function renderPaths() {
     <ul class="topic-list">${c.pathTopicsList[index].map(topic => `<li><span class="check-mark">✓</span>${escapeHtml(topic)}</li>`).join("")}</ul>
     <div class="feature-row"><span class="pill">${escapeHtml(c.pathCounts[index])}</span><a class="button button-secondary button-small" href="#path-${index}">${escapeHtml(c.pathStart)} <span aria-hidden="true">↗</span></a></div>
   </article>`).join("");
-  main.innerHTML = `<section class="page-hero"><div class="container page-heading"><div class="breadcrumb"><a href="#home">${locale === "fr" ? "Accueil" : "Home"}</a><span>›</span><span>${escapeHtml(c.navPaths)}</span></div><span class="kicker">${escapeHtml(c.pathsEyebrow)}</span><h1>${escapeHtml(c.pathsHeading)}</h1><p>${escapeHtml(c.pathsLead)}</p></div></section>
+  main.innerHTML = `<section class="page-hero"><div class="container page-heading"><div class="breadcrumb"><a href="#home">${escapeHtml(localizedText("الرئيسية", "Accueil", "Home"))}</a><span>›</span><span>${escapeHtml(c.navPaths)}</span></div><span class="kicker">${escapeHtml(c.pathsEyebrow)}</span><h1>${escapeHtml(c.pathsHeading)}</h1><p>${escapeHtml(c.pathsLead)}</p></div></section>
   <section class="section"><div class="container"><div class="path-detail-grid">${pathDetails}</div>
     <div class="faq-disclaimer">${escapeHtml(c.pathObjectives)}</div>
     <div class="section-cta">${featuredCourse()}</div>
@@ -819,17 +1049,17 @@ function renderCourse() {
     const itemLocked = !item.free && !currentUser?.hasAccess;
     const itemDone = completedLessons.has(index);
     const itemStarted = accountState.startedLessons.includes(index + 1);
-    return `<button class="lesson-item${itemLocked ? " locked" : ""}" type="button" data-lesson="${index}" aria-current="${selectedLesson === index}" aria-label="${escapeHtml(c.lessonLabel)} ${index + 1}: ${escapeHtml(item.title[locale])}${itemLocked ? `, ${escapeHtml(c.lockedNote)}` : ""}">
+    return `<button class="lesson-item${itemLocked ? " locked" : ""}" type="button" data-lesson="${index}" aria-current="${selectedLesson === index}" aria-label="${escapeHtml(c.lessonLabel)} ${index + 1}: ${escapeHtml(lessonTitle(item))}${itemLocked ? `, ${escapeHtml(c.lockedNote)}` : ""}">
       <span class="lesson-number">${itemDone ? "✓" : String(index + 1).padStart(2, "0")}</span>
-      <span class="lesson-label"><strong>${escapeHtml(item.title[locale])}</strong><small>${escapeHtml(itemLocked ? c.lockedNote : itemDone ? c.completed : itemStarted ? c.account.inProgress : c.freeAccess)}</small></span>
+      <span class="lesson-label"><strong>${escapeHtml(lessonTitle(item))}</strong><small>${escapeHtml(itemLocked ? c.lockedNote : itemDone ? c.completed : itemStarted ? c.account.inProgress : c.freeAccess)}</small></span>
       <span class="lesson-state${itemLocked ? " locked" : ""}" aria-hidden="true">${itemLocked ? "🔒" : itemDone ? "✓" : "○"}</span>
     </button>`;
   }).join("");
   const selectedVideo = lessonVideos[selectedLesson][activeVideoLanguage];
-  const video = `<section class="video-learning" aria-label="${escapeHtml(locale === "fr" ? "Vidéos de la leçon" : "Lesson learning videos")}">
+  const video = `<section class="video-learning" aria-label="${escapeHtml(localizedText("فيديوهات الدرس", "Vidéos de la leçon", "Lesson learning videos"))}">
     <div class="video-toolbar">
-      <div><span class="kicker">${escapeHtml(c.videoLanguageLabel)}</span><p class="video-topic">${escapeHtml(lesson.title[locale])}</p></div>
-      <div class="video-language-switch" role="group" aria-label="${escapeHtml(locale === "fr" ? "Choisir la langue de la vidéo" : "Choose video language")}">
+      <div><span class="kicker">${escapeHtml(c.videoLanguageLabel)}</span><p class="video-topic">${escapeHtml(lessonTitle(lesson))}</p></div>
+      <div class="video-language-switch" role="group" aria-label="${escapeHtml(localizedText("اختر لغة الفيديو", "Choisir la langue de la vidéo", "Choose video language"))}">
         <button class="video-language-button" type="button" data-video-language="en" aria-pressed="${activeVideoLanguage === "en"}">${escapeHtml(c.videoEnglish)}</button>
         <button class="video-language-button" type="button" data-video-language="ar" aria-pressed="${activeVideoLanguage === "ar"}">${escapeHtml(c.videoArabic)}</button>
       </div>
@@ -841,7 +1071,7 @@ function renderCourse() {
   </section>`;
   const content = isLocked
     ? ""
-    : `<div class="course-tabs" role="tablist" aria-label="${escapeHtml(locale === "fr" ? "Contenu de la leçon" : "Lesson content")}">
+    : `<div class="course-tabs" role="tablist" aria-label="${escapeHtml(localizedText("محتوى الدرس", "Contenu de la leçon", "Lesson content"))}">
         <button class="tab-button" type="button" id="tab-notes" role="tab" aria-selected="${activeTab === "notes"}" aria-controls="tab-panel" data-tab="notes">${escapeHtml(c.tabNotes)}</button>
         <button class="tab-button" type="button" id="tab-exercise" role="tab" aria-selected="${activeTab === "exercise"}" aria-controls="tab-panel" data-tab="exercise">${escapeHtml(c.tabExercise)}</button>
         <button class="tab-button" type="button" id="tab-objectives" role="tab" aria-selected="${activeTab === "objectives"}" aria-controls="tab-panel" data-tab="objectives">${escapeHtml(c.tabObjectives)}</button>
@@ -860,7 +1090,7 @@ function renderCourse() {
   <section class="section"><div class="container course-layout">
     <div class="course-main">
       ${video}
-      <h2 class="course-title">${escapeHtml(lesson.title[locale])}</h2><p class="course-description">${escapeHtml(c.lessonDescriptions[lesson.description])}</p>
+      <h2 class="course-title">${escapeHtml(lessonTitle(lesson))}</h2><p class="course-description">${escapeHtml(c.lessonDescriptions[lesson.description])}</p>
       ${isLocked ? `<div class="locked-notice" style="margin-top:16px"><span class="lock-icon" aria-hidden="true">🔒</span><h3>${escapeHtml(c.lockedTitle)}</h3><p>${escapeHtml(c.lockedDescription)}</p><a class="button button-primary button-small" href="#account">${escapeHtml(c.account.lockedAction)} <span aria-hidden="true">↗</span></a><a class="card-link" href="#pricing">${escapeHtml(c.viewMembership)} <span aria-hidden="true">↗</span></a><p class="demo-note">${escapeHtml(c.prototypeOnly)}</p></div>` : ""}
       ${content}
       <div class="panel" style="margin-top:18px"><h2>${escapeHtml(c.completionTitle)}</h2><p class="muted" style="font-size:11px">${escapeHtml(currentUser ? c.account.completionSaved : c.account.guestProgress)}</p><div class="course-progress-head"><span>${escapeHtml(c.progressLabel)}</span><strong>${count} / 8 · ${progress}%</strong></div><div class="progress-track" role="progressbar" aria-label="${escapeHtml(c.progressLabel)}" aria-valuemin="0" aria-valuemax="8" aria-valuenow="${count}"><div class="progress-fill" style="width:${progress}%"></div></div></div>
@@ -878,7 +1108,7 @@ function formatDate(value) {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
-  return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en", {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar" : locale === "fr" ? "fr-FR" : "en", {
     dateStyle: "medium",
     timeStyle: "short"
   }).format(date);
@@ -1026,7 +1256,7 @@ function renderDashboard() {
   const nextIndex = next < 0 ? 0 : next;
   const lastLessonNumber = accountState.user?.lastLessonNumber;
   const lastLessonText = Number.isInteger(lastLessonNumber) && lastLessonNumber >= 1 && lastLessonNumber <= lessons.length
-    ? `<p>${escapeHtml(c.account.lastLesson)}: ${escapeHtml(lessons[lastLessonNumber - 1].title[locale])}</p>`
+    ? `<p>${escapeHtml(c.account.lastLesson)}: ${escapeHtml(lessonTitle(lessons[lastLessonNumber - 1]))}</p>`
     : "";
   selectedLesson = nextIndex;
   const enrolled = `<article class="enrolled-card"><span class="path-icon" aria-hidden="true">${c.pathIcons[0]}</span><div><h3>${escapeHtml(c.pathName[0])}</h3><p>${count} / 8 ${escapeHtml(c.courseProgressText)}</p><div class="progress-track"><div class="progress-fill" style="width:${Math.round(count / lessons.length * 100)}%"></div></div></div><a class="button button-secondary button-small" href="#course">${escapeHtml(c.continue)}</a></article>`;
@@ -1035,10 +1265,10 @@ function renderDashboard() {
     : `<p class="muted" style="font-size:11px">${escapeHtml(c.noSaved)}</p>`;
   main.innerHTML = `<section class="page-hero"><div class="container page-heading"><span class="kicker">${escapeHtml(c.dashEyebrow)}</span><h1>${escapeHtml(c.dashTitle)}</h1><p>${escapeHtml(c.dashIntro)}</p></div></section>
   <section class="section"><div class="container">
-    <div class="dashboard-welcome"><div><span class="kicker">${escapeHtml(c.enrollment)}</span><h2>${escapeHtml(c.pathName[0])}</h2><p>${escapeHtml(c.nextLesson)}: ${escapeHtml(lessons[nextIndex].title[locale])}</p>${lastLessonText}</div><a class="button button-primary" href="#course">${escapeHtml(c.continueCourse)} <span aria-hidden="true">→</span></a></div>
+    <div class="dashboard-welcome"><div><span class="kicker">${escapeHtml(c.enrollment)}</span><h2>${escapeHtml(c.pathName[0])}</h2><p>${escapeHtml(c.nextLesson)}: ${escapeHtml(lessonTitle(lessons[nextIndex]))}</p>${lastLessonText}</div><a class="button button-primary" href="#course">${escapeHtml(c.continueCourse)} <span aria-hidden="true">→</span></a></div>
     <div class="stat-grid" style="margin-top:16px"><div class="stat-card"><strong>${count}</strong><span>${escapeHtml(c.statCompleted)}</span></div><div class="stat-card"><strong>1</strong><span>${escapeHtml(c.statPaths)}</span></div><div class="stat-card"><strong>${savedCourses.size}</strong><span>${escapeHtml(c.statSaved)}</span></div></div>
     <div class="dashboard-grid">
-      <section class="panel"><h2>${escapeHtml(c.yourPaths)}</h2>${enrolled}<div class="panel" style="margin-top:15px"><span class="kicker">${escapeHtml(c.nextAfter)}</span><h3 style="margin:8px 0">${escapeHtml(lessons[nextIndex].title[locale])}</h3><p class="muted" style="font-size:11px">${escapeHtml(c.lessonDescriptions[lessons[nextIndex].description])}</p><a class="card-link" href="#course">${escapeHtml(c.continue)} <span aria-hidden="true">↗</span></a></div>
+      <section class="panel"><h2>${escapeHtml(c.yourPaths)}</h2>${enrolled}<div class="panel" style="margin-top:15px"><span class="kicker">${escapeHtml(c.nextAfter)}</span><h3 style="margin:8px 0">${escapeHtml(lessonTitle(lessons[nextIndex]))}</h3><p class="muted" style="font-size:11px">${escapeHtml(c.lessonDescriptions[lessons[nextIndex].description])}</p><a class="card-link" href="#course">${escapeHtml(c.continue)} <span aria-hidden="true">↗</span></a></div>
       </section>
       <div style="display:grid;gap:16px;align-content:start">
         <section class="panel"><h2>${escapeHtml(c.activityTitle)}</h2><ul class="activity-list">${accountState.activity.length ? accountState.activity.map(item => activityDescription(item)).join("") : `<li>${escapeHtml(c.account.noActivity)}</li>`}</ul></section>
@@ -1051,7 +1281,7 @@ function renderDashboard() {
 function renderProjects() {
   const c = copy[locale];
   const projects = c.projectCards.map((project, index) => `<article class="project-card">
-    <span class="tag">${escapeHtml(locale === "fr" ? `PROJET 0${index + 1}` : `PROJECT 0${index + 1}`)}</span><h2>${escapeHtml(project.title)}</h2>
+    <span class="tag">${escapeHtml(localizedText(`مشروع 0${index + 1}`, `PROJET 0${index + 1}`, `PROJECT 0${index + 1}`))}</span><h2>${escapeHtml(project.title)}</h2>
     <strong class="kicker">${escapeHtml(c.objective)}</strong><p>${escapeHtml(project.objective)}</p>
     <h3 style="margin:17px 0 7px;font:600 12px var(--display)">${escapeHtml(c.instructions)}</h3>
     <ol class="topic-list">${project.instructions.map(step => `<li><span class="check-mark">→</span>${escapeHtml(step)}</li>`).join("")}</ol>
@@ -1065,7 +1295,7 @@ function renderProjects() {
 function renderPricing() {
   const c = copy[locale];
   const plans = c.pricingPlans.map((plan, index) => `<article class="price-card${index === 1 ? " recommended" : ""}">
-    ${index === 1 ? `<span class="tag">${escapeHtml(locale === "fr" ? "PARCOURS GUIDÉ" : "GUIDED PATH")}</span>` : `<span class="illustrative">${escapeHtml(c.illustrative)}</span>`}
+    ${index === 1 ? `<span class="tag">${escapeHtml(localizedText("مسار موجه", "PARCOURS GUIDÉ", "GUIDED PATH"))}</span>` : `<span class="illustrative">${escapeHtml(c.illustrative)}</span>`}
     <h2>${escapeHtml(plan.name)}</h2><p>${escapeHtml(plan.description)}</p><div class="price">${escapeHtml(plan.price)}<small>${index === 0 ? "" : escapeHtml(c.perMonth)}</small></div>
     <ul class="check-list">${plan.features.map(feature => `<li><span class="check-mark">✓</span>${escapeHtml(feature)}</li>`).join("")}</ul>
     <button class="button ${index === 1 ? "button-primary" : "button-secondary"}" type="button" data-action="demo-membership">${escapeHtml(c.choosePlan)}</button>
@@ -1149,7 +1379,7 @@ function renderRoute() {
 function closeMenu() {
   navPanel.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", locale === "fr" ? "Ouvrir le menu de navigation" : "Open navigation menu");
+  menuToggle.setAttribute("aria-label", localizedText("فتح قائمة التنقل", "Ouvrir le menu de navigation", "Open navigation menu"));
 }
 
 async function loadAdminData() {
@@ -1212,7 +1442,7 @@ async function submitAccountForm(form) {
     if (mode === "register" || mode === "reset") {
       body.password = String(formData.get("password") || "");
       if (body.password !== String(formData.get("confirmPassword") || "")) {
-        accountNotice = locale === "fr" ? "Les mots de passe ne correspondent pas." : "The passwords do not match.";
+        accountNotice = localizedText("كلمتا المرور غير متطابقتين.", "Les mots de passe ne correspondent pas.", "The passwords do not match.");
         accountNoticeError = true;
         renderAccount();
         return;
@@ -1290,7 +1520,7 @@ async function signOut() {
     csrfToken = anonymousSession.csrfToken;
     accountNotice = "";
     location.hash = "home";
-    showToast(locale === "fr" ? "Vous êtes déconnecté." : "You are signed out.");
+    showToast(localizedText("تم تسجيل خروجك.", "Vous êtes déconnecté.", "You are signed out."));
   } catch (error) {
     if (error.code === "CSRF_INVALID" || error.code === "AUTH_REQUIRED") {
       try {
@@ -1443,7 +1673,7 @@ async function setLearnerAccess(userId, active) {
 }
 
 languageSelect.addEventListener("change", event => {
-  locale = event.target.value === "fr" ? "fr" : "en";
+  locale = ["en", "fr", "ar"].includes(event.target.value) ? event.target.value : "en";
   applyLanguage();
 });
 
@@ -1451,11 +1681,21 @@ menuToggle.addEventListener("click", () => {
   const open = navPanel.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open
-    ? locale === "fr" ? "Fermer le menu de navigation" : "Close navigation menu"
-    : locale === "fr" ? "Ouvrir le menu de navigation" : "Open navigation menu");
+    ? localizedText("إغلاق قائمة التنقل", "Fermer le menu de navigation", "Close navigation menu")
+    : localizedText("فتح قائمة التنقل", "Ouvrir le menu de navigation", "Open navigation menu"));
 });
 
 window.addEventListener("hashchange", renderRoute);
+window.addEventListener("offline", () => showToast(locale === "ar"
+  ? "أنت غير متصل بالإنترنت. سيُحفظ التقدم المحلي عند توفر الاتصال."
+  : locale === "fr"
+    ? "Vous êtes hors ligne. La progression locale sera conservée."
+    : "You are offline. Local progress will be preserved."));
+window.addEventListener("online", () => showToast(locale === "ar"
+  ? "تم استعادة الاتصال."
+  : locale === "fr"
+    ? "Connexion rétablie."
+    : "Connection restored."));
 document.addEventListener("click", event => {
   const lessonButton = event.target.closest("[data-lesson]");
   if (lessonButton) {

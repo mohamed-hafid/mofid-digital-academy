@@ -20,7 +20,7 @@ const verifyWindowMs = 24 * 60 * 60 * 1000;
 const resetWindowMs = 60 * 60 * 1000;
 
 function localeValue(value) {
-  return value === "fr" ? "fr" : "en";
+  return value === "fr" || value === "ar" ? value : "en";
 }
 
 function sendError(res, status, code, message) {

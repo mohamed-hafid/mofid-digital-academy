@@ -47,6 +47,23 @@ Requirements: Node.js 20 or later and PostgreSQL 13 or later.
 
 Administrator privileges are assigned in PostgreSQL, never from a browser form. Do not expose shell access, database credentials, or environment variables to learners.
 
+## Brevo SMTP setup
+
+- `SMTP_HOST=smtp-relay.brevo.com`
+- `SMTP_PORT=587`
+- `SMTP_SECURE=false`
+- `SMTP_USER` is the Brevo SMTP login shown in the Brevo SMTP/transactional email settings.
+- `SMTP_PASS` is a Brevo SMTP key, never a Brevo dashboard password or an API key printed in application logs.
+- `SMTP_FROM` must use a sender address authorized and verified in Brevo.
+- Run `npm run smtp:verify` to authenticate with SMTP without sending an email. It succeeds only when Nodemailer can verify the SMTP connection.
+
+## First administrator bootstrap
+
+1. Register the owner's account through the public account page.
+2. Verify the email delivered through SMTP.
+3. Run `npm run admin:promote -- verified-owner@example.com` only on a trusted machine or server shell.
+4. Do not place the owner's password, SMTP key, session secret, access-code pepper, or database URL in source control.
+
 ## Deployment notes
 
 - On Render, create a Blueprint from `render.yaml`. It creates only the web service (not a database), runs `npm ci` and `npm start`, and disables automatic deployments. The server binds to `0.0.0.0` and uses Render's `PORT`.

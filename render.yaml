@@ -4,11 +4,15 @@ services:
     runtime: node
     buildCommand: npm ci
     startCommand: npm start
-    healthCheckPath: /
+    healthCheckPath: /healthz
     autoDeployTrigger: 'off'
     envVars:
       - key: NODE_ENV
         value: production
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
       - key: DATABASE_URL
         sync: false
       - key: SESSION_SECRET

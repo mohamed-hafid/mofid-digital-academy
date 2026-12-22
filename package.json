@@ -11,7 +11,8 @@
     "dev": "node --watch server/index.js",
     "db:init": "node server/scripts/init-db.js",
     "admin:promote": "node server/scripts/promote-admin.js",
-    "test": "node --test server/tests/security.test.js server/tests/access-code-redemption.test.js server/tests/mail.test.js server/tests/db-config.test.js server/tests/config.test.js"
+    "smtp:verify": "node server/scripts/verify-smtp.js",
+    "test": "node --test server/tests/security.test.js server/tests/access-code-redemption.test.js server/tests/mail.test.js server/tests/db-config.test.js server/tests/config.test.js server/tests/schema.test.js server/tests/frontend.test.js server/tests/production-routes.test.js"
   },
   "dependencies": {
     "connect-pg-simple": "^10.0.0",

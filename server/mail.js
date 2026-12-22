@@ -22,18 +22,19 @@ async function sendAccountEmail({ to, token, purpose, locale = "en" }) {
   const query = verify ? "verify" : "reset";
   const url = `${config.publicAppUrl}/?${query}=${encodeURIComponent(token)}&lang=${locale}#account`;
   const french = locale === "fr";
+  const arabic = locale === "ar";
   const subject = verify
-    ? french ? "Confirmez votre adresse e-mail — MOFID Digital Academy" : "Verify your email — MOFID Digital Academy"
-    : french ? "Réinitialisez votre mot de passe — MOFID Digital Academy" : "Reset your password — MOFID Digital Academy";
+    ? arabic ? "تحقق من بريدك الإلكتروني — MOFID Digital Academy" : french ? "Confirmez votre adresse e-mail — MOFID Digital Academy" : "Verify your email — MOFID Digital Academy"
+    : arabic ? "إعادة تعيين كلمة المرور — MOFID Digital Academy" : french ? "Réinitialisez votre mot de passe — MOFID Digital Academy" : "Reset your password — MOFID Digital Academy";
   const action = verify
-    ? french ? "Confirmer mon adresse e-mail" : "Verify my email"
-    : french ? "Choisir un nouveau mot de passe" : "Choose a new password";
+    ? arabic ? "تأكيد عنوان البريد الإلكتروني" : french ? "Confirmer mon adresse e-mail" : "Verify my email"
+    : arabic ? "اختيار كلمة مرور جديدة" : french ? "Choisir un nouveau mot de passe" : "Choose a new password";
   const intro = verify
-    ? french ? "Confirmez votre adresse pour activer votre compte." : "Confirm your email address to activate your account."
-    : french ? "Utilisez ce lien pour choisir un nouveau mot de passe." : "Use this link to choose a new password.";
+    ? arabic ? "تأكد من بريدك الإلكتروني لتفعيل حسابك." : french ? "Confirmez votre adresse pour activer votre compte." : "Confirm your email address to activate your account."
+    : arabic ? "استخدم هذا الرابط لاختيار كلمة مرور جديدة." : french ? "Utilisez ce lien pour choisir un nouveau mot de passe." : "Use this link to choose a new password.";
   const validity = verify
-    ? french ? "Ce lien expire dans 24 heures et ne peut être utilisé qu'une fois." : "This one-time link expires in 24 hours."
-    : french ? "Ce lien expire dans une heure et ne peut être utilisé qu'une fois." : "This one-time link expires in one hour.";
+    ? arabic ? "تنتهي صلاحية هذا الرابط خلال 24 ساعة ولا يمكن استخدامه إلا مرة واحدة." : french ? "Ce lien expire dans 24 heures et ne peut être utilisé qu'une fois." : "This one-time link expires in 24 hours."
+    : arabic ? "تنتهي صلاحية هذا الرابط خلال ساعة ولا يمكن استخدامه إلا مرة واحدة." : french ? "Ce lien expire dans une heure et ne peut être utilisé qu'une fois." : "This one-time link expires in one hour.";
   await getTransporter().sendMail({
     from: config.smtpFrom,
     to,

@@ -16,6 +16,27 @@ ALTER TABLE users
 CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_unique ON users (lower(email));
 CREATE INDEX IF NOT EXISTS users_email_search ON users (email text_pattern_ops);
 
+CREATE TABLE IF NOT EXISTS http_sessions (
+  sid varchar NOT NULL COLLATE "default",
+  sess json NOT NULL,
+  expire timestamp(6) NOT NULL
+);
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+      FROM pg_constraint
+     WHERE conname = 'http_sessions_pkey'
+       AND conrelid = 'http_sessions'::regclass
+  ) THEN
+    ALTER TABLE http_sessions ADD CONSTRAINT http_sessions_pkey PRIMARY KEY (sid);
+  END IF;
+END;
+$$;
+
+CREATE INDEX IF NOT EXISTS http_sessions_expire_idx ON http_sessions (expire);
+
 CREATE TABLE IF NOT EXISTS email_tokens (
   token_hash text PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

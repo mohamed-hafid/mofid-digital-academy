@@ -44,7 +44,7 @@ app.use(session({
   store: new PgSessionStore({
     pool,
     tableName: "http_sessions",
-    createTableIfMissing: true,
+    createTableIfMissing: false,
     pruneSessionInterval: 15
   }),
   secret: config.sessionSecret,
@@ -58,6 +58,11 @@ app.use(session({
     maxAge: 7 * 24 * 60 * 60 * 1000
   }
 }));
+
+app.use("/api", (req, res, next) => {
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -89,6 +94,17 @@ app.use("/api/learner/codes/redeem", (req, res, next) => {
 app.use("/api/learner", learnerRoutes);
 app.use("/api/admin", adminRoutes);
 
+app.get("/healthz", async (req, res) => {
+  try {
+    await pool.query("SELECT 1");
+    res.setHeader("Cache-Control", "no-store");
+    res.status(200).json({ status: "ok" });
+  } catch (error) {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(503).json({ status: "unavailable" });
+  }
+});
+
 function sendPublicFile(fileName, contentType) {
   return (req, res, next) => {
     res.setHeader("Content-Type", contentType);
@@ -101,8 +117,18 @@ function sendPublicFile(fileName, contentType) {
 
 app.get("/", sendPublicFile("index.html", "text/html; charset=utf-8"));
 app.get("/index.html", sendPublicFile("index.html", "text/html; charset=utf-8"));
-app.get("/styles.css", sendPublicFile("styles.css", "text/css; charset=utf-8"));
-app.get("/app.js", sendPublicFile("app.js", "text/javascript; charset=utf-8"));
+app.get("/styles.css", (req, res, next) => {
+  res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+  res.sendFile(path.join(projectRoot, "styles.css"), error => {
+    if (error) next(error);
+  });
+});
+app.get("/app.js", (req, res, next) => {
+  res.setHeader("Cache-Control", "public, max-age=3600, must-revalidate");
+  res.sendFile(path.join(projectRoot, "app.js"), error => {
+    if (error) next(error);
+  });
+});
 app.get("/favicon.ico", (req, res) => res.status(204).end());
 app.use("/api", (req, res) => res.status(404).json({ error: { code: "NOT_FOUND", message: "API endpoint not found." } }));
 app.use((req, res) => res.status(404).send("Not found."));
